@@ -48,16 +48,16 @@ func OrdersExcelChart(c *fiber.Ctx) error {
 		count++
 	}
 
-	if err := f.AddChart("Sheet1", "E1", `{ 
-		"type": "pie",
-		"series": [
+	if err := f.AddChart("Sheet1", "E1", &excelize.Chart{
+		Type: excelize.Pie,
+		Series: []excelize.ChartSeries{
 			{
-				"name": "Orders",
-				"categories": "=Sheet1!$A$1:$A$3",
-				"values": "=Sheet1!$B$1:$B$3"
-			}
-		]
-	}`); err != nil {
+				Name:       "Orders",
+				Categories: "=Sheet1!$A$1:$A$3",
+				Values:     "=Sheet1!$B$1:$B$3",
+			},
+		},
+	}); err != nil {
 		return err
 	}
 
